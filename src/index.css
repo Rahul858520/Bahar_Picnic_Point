@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply bg-nature-sand text-nature-forest font-poppins antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-outfit font-semibold tracking-tight;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f5f0; /* nature-sand */
+}
+::-webkit-scrollbar-thumb {
+  background: #cfa151; /* nature-gold */
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8c6239; /* nature-clay */
+}
+
+/* Custom Utility Classes */
+.glass-navbar {
+  background: rgba(247, 245, 240, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(20, 45, 23, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 30px -10px rgba(20, 45, 23, 0.05);
+}
+
+.glass-card-dark {
+  background: rgba(20, 45, 23, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(20, 45, 23, 0.15);
+  transition: all 0.3s ease;
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #cfa151;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(207, 161, 81, 0.2);
+}
+
+.bg-sun-glow {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, rgba(253, 250, 238, 0) 70%);
+}
+
+.bg-forest-glow {
+  background: radial-gradient(circle, rgba(20, 45, 23, 0.08) 0%, rgba(253, 250, 238, 0) 70%);
+}
+
+.bg-hero-radial {
+  background: radial-gradient(circle at center, rgba(247, 245, 240, 0) 20%, rgba(10, 13, 10, 0.8) 100%);
+}
+
+/* Leaf particles styling */
+.leaf-particle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  animation: leafFall 12s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes leafFall {
+  0% {
+    transform: translateY(-5vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(105vh) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
