@@ -25,6 +25,7 @@ import {
   Shield,
   Award,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
 
 // Custom Logo Component matching the direction: leaf, sun, hills, farm field lines, minimal premium style
@@ -219,6 +220,42 @@ const packagesInfo = {
   school: { name: "School Trip", basePrice: 399, minQty: 30 },
 };
 
+// Traditional Maharashtrian Chulha Thali Items
+const thaliItems = [
+  {
+    id: 0,
+    name: "Pithla Bhakri",
+    sourcing: "Stone-ground sorghum from local village mills",
+    method: "Clay griddle hand-patting over woodfire",
+    desc: "Rustic, hot millet flatbread paired with a rich, seasoned gram flour curry, laced with mustard seeds, green chilies, garlic, and freshly chopped coriander.",
+    icon: Sprout,
+  },
+  {
+    id: 1,
+    name: "Bharli Vangi",
+    sourcing: "Harvested at 6 AM from our resort farm patch",
+    method: "Slow wood-fire brass pot simmer",
+    desc: "Baby eggplants stuffed with a traditional roasted peanut, coconut, sesame seed, and village kala-masala dry paste, yielding a rich, caramelized gravy.",
+    icon: Utensils,
+  },
+  {
+    id: 2,
+    name: "Thecha & Solkadhi",
+    sourcing: "Fresh green chilies & organic coastal kokum",
+    method: "Stone-crushed mortar preparation",
+    desc: "A fiery green chili-garlic paste paired with a cooling pink drink made of fresh coconut milk and digestive kokum extract.",
+    icon: Flame,
+  },
+  {
+    id: 3,
+    name: "Earthen Pot Curd",
+    sourcing: "Fresh whole milk from our resort dairy cows",
+    method: "Naturally set in porous red clay pots",
+    desc: "Thick, creamy yogurt with a natural earthen aroma and mild sweet acidity, perfect for balancing rustic spices.",
+    icon: Heart,
+  },
+];
+
 export default function App() {
   const [activeTab, setActiveTab] = useState("All");
   const [activeActivityTab, setActiveActivityTab] = useState("all");
@@ -228,6 +265,7 @@ export default function App() {
   const [bookingSuccess, setBookingSuccess] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [hoveredLouver, setHoveredLouver] = useState(null);
+  const [activeThaliItem, setActiveThaliItem] = useState(0);
 
   // Booking Form State
   const [formData, setFormData] = useState({
@@ -532,6 +570,7 @@ export default function App() {
       rating: 5,
       avatar:
         "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop",
+      tag: "👪 Family Resort Package",
     },
     {
       quote:
@@ -541,6 +580,7 @@ export default function App() {
       rating: 5,
       avatar:
         "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop",
+      tag: "💼 Corporate Group Escape",
     },
     {
       quote:
@@ -550,6 +590,17 @@ export default function App() {
       rating: 5,
       avatar:
         "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop",
+      tag: "⛺ Luxury Starlit Glamping",
+    },
+    {
+      quote:
+        "The wood-fired Chulha meals and organic sugarcane trails took me back to my childhood. It's rare to find an agrotourism resort that offers high-end service alongside genuine farming heritage.",
+      author: "Vikram Malhotra",
+      role: "Weekend Traveler, Delhi",
+      rating: 5,
+      avatar:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop",
+      tag: "🌾 Rustic Farm Experience",
     },
   ];
 
@@ -1795,246 +1846,314 @@ export default function App() {
         </div>
       </section>
 
-      {/* ----------------- 6. FOOD EXPERIENCE SECTION ----------------- */}
-      <section
-        id="dining"
-        className="py-24 bg-nature-dark text-nature-sand relative overflow-hidden"
-      >
-        {/* Decorative background vectors */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-sun-glow rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-forest-glow rounded-full blur-[120px] pointer-events-none" />
+      {/* ----------------- 6. FOOD EXPERIENCE SECTION (UPGRADED) ----------------- */}
+      <section id="dining" className="py-24 bg-[#0a0d0a] text-nature-sand relative overflow-hidden">
+        {/* Glow and Ember Effects */}
+        <div className="absolute top-1/2 left-0 w-96 h-96 bg-nature-orange/5 rounded-full blur-[120px] pointer-events-none -translate-y-1/2" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-nature-gold/5 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            {/* Left Content Column */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left side: Narrative (5 columns) */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="lg:col-span-6"
+              className="lg:col-span-5 space-y-6"
             >
-              <span className="font-outfit text-sm font-bold text-nature-gold uppercase tracking-widest block mb-3">
-                Royal Culinary Heritage
+              <span className="font-outfit text-xs font-bold text-nature-gold uppercase tracking-[0.2em] flex items-center gap-2">
+                <Flame className="w-4 h-4 text-nature-orange animate-pulse" /> Royal Culinary Heritage
               </span>
-              <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+              <h2 className="font-sora font-extrabold text-3xl sm:text-5xl text-white leading-tight">
                 Authentic Countryside <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-nature-gold via-nature-sunlight to-nature-orange">
-                  Maharashtrian Dining
-                </span>
+                <span className="text-nature-gold">Chulha Kitchen</span>
               </h2>
-
-              <p className="text-base text-nature-sand/80 font-poppins leading-relaxed mb-6 text-justify">
-                Our food experiences are structured to bring back lost heritage
-                flavors. Every dish is crafted by local village chefs who use
-                firewood (Chulha) kitchens, giving an incredibly smoky and rich
-                texture to the meals.
+              <p className="text-sm text-nature-sand/70 font-light leading-relaxed text-justify">
+                Step into a sensory journey where recipes passed down through generations are slow-cooked in brass pots over seasoned mango wood fires. We use stone-ground spices and organic ingredients harvested directly from our fields.
               </p>
 
-              <div className="space-y-4 mb-8">
-                {[
-                  "Farm-to-Table Organic: Hand-picked greens from our backyard fields.",
-                  "Chulha cooked rustic Pithla Bhakri, Baingan Masala and Bharli Vangi.",
-                  "Fresh sweet juices extracted from high-quality Sugarcane farms.",
-                  "Creamy cow milk and fresh curd served in authentic earthen clay pots.",
-                ].map((point, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <div className="w-5 h-5 rounded-full bg-nature-gold/20 flex items-center justify-center shrink-0">
-                      <Check className="w-3.5 h-3.5 text-nature-gold" />
-                    </div>
-                    <span className="text-sm text-nature-sand/90 font-medium">
-                      {point}
-                    </span>
+              {/* Sourcing Highlights */}
+              <div className="space-y-4 pt-4">
+                <div className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-nature-gold/10 flex items-center justify-center text-nature-gold shrink-0">
+                    <Sprout className="w-5 h-5" />
                   </div>
-                ))}
-              </div>
+                  <div>
+                    <h4 className="font-outfit font-bold text-sm text-white">100% Organic Sourcing</h4>
+                    <p className="text-xs text-nature-sand/65">Vegetables, grain, and cold-pressed oils sourced fresh daily from our backyard farm.</p>
+                  </div>
+                </div>
 
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-3 bg-nature-gold hover:bg-nature-sunlight text-nature-forest font-outfit font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-xl shadow-nature-gold/10 hover:shadow-nature-gold/20"
-              >
-                <span>Reserve a Dining Package</span>
-                <ArrowRight className="w-5 h-5" />
-              </a>
-            </motion.div>
+                <div className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-nature-gold/10 flex items-center justify-center text-nature-gold shrink-0">
+                    <Flame className="w-5 h-5 text-nature-orange" />
+                  </div>
+                  <div>
+                    <h4 className="font-outfit font-bold text-sm text-white">Chulha Wood-Fire Slow Cook</h4>
+                    <p className="text-xs text-nature-sand/65">Mango and babul wood firewood impart a rich, authentic smoky aroma to the curry gravies.</p>
+                  </div>
+                </div>
 
-            {/* Right Side: Floating Food Cards */}
-            <div className="lg:col-span-6 flex items-center justify-center">
-              <div className="relative w-full max-w-md">
-                {/* Floating main card */}
-                <motion.div
-                  animate={{ y: [0, -12, 0] }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 6,
-                    ease: "easeInOut",
-                  }}
-                  className="glass-card-dark p-6 rounded-[32px] overflow-hidden border border-white/10 relative z-20"
-                >
-                  <img
-                    src="/food.png"
-                    alt="Delicious Maharashtrian Thali"
-                    className="w-full aspect-video object-cover rounded-2xl mb-6 shadow-md"
-                  />
-                  <h4 className="font-outfit font-bold text-xl text-white mb-2">
-                    Traditional Chulha Meal
-                  </h4>
-                  <p className="text-xs text-nature-sand/75 leading-relaxed">
-                    Slow cooked in brass containers using seasoned mango-wood
-                    fires, yielding unmatched taste and authenticity.
-                  </p>
-                </motion.div>
-
-                {/* Overlapping small badge cards */}
-                <motion.div
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 5,
-                    ease: "easeInOut",
-                    delay: 1,
-                  }}
-                  className="absolute -bottom-6 -left-8 bg-nature-forest border border-nature-lightgreen/20 p-4 rounded-2xl shadow-xl z-30 flex items-center gap-3"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-nature-gold flex items-center justify-center text-nature-forest">
+                <div className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-nature-gold/10 flex items-center justify-center text-nature-gold shrink-0">
                     <Utensils className="w-5 h-5" />
                   </div>
                   <div>
-                    <h5 className="font-outfit text-xs font-bold text-white uppercase tracking-wider">
-                      Unlimited Lunch
-                    </h5>
-                    <p className="text-[10px] text-nature-lightgreen">
-                      Included in all packages
-                    </p>
+                    <h4 className="font-outfit font-bold text-sm text-white">Earthen Pot Setting</h4>
+                    <p className="text-xs text-nature-sand/65">Cultured whole-milk curd set in traditional red clay vessels, offering natural minerals.</p>
                   </div>
-                </motion.div>
-
-                <motion.div
-                  animate={{ y: [-8, 8, -8] }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 7,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute -top-6 -right-6 glass-card-dark p-4 rounded-2xl shadow-xl z-10 flex items-center gap-3 border border-white/15"
-                >
-                  <span className="text-nature-sunlight text-sm font-bold font-sora">
-                    ★ 4.9
-                  </span>
-                  <span className="text-[10px] text-nature-sand/80">
-                    Guest Dining Rating
-                  </span>
-                </motion.div>
+                </div>
               </div>
-            </div>
+            </motion.div>
+
+            {/* Right side: Thali Explorer (7 columns) */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="lg:col-span-7 flex flex-col gap-6"
+            >
+              <div className="glass-card-dark p-6 sm:p-8 rounded-[32px] border border-white/10 shadow-2xl relative">
+                <div className="absolute top-6 right-8 text-nature-gold flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider">
+                  <Sparkles className="w-3 h-3 text-nature-gold" /> Interactive Menu
+                </div>
+                
+                <h3 className="font-sora font-extrabold text-xl text-white mb-6">
+                  Explore The Heritage Thali
+                </h3>
+
+                {/* Thali visual grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                  {thaliItems.map((item, idx) => {
+                    const IconComp = item.icon;
+                    const isSelected = activeThaliItem === idx;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => setActiveThaliItem(idx)}
+                        className={`p-4 rounded-2xl border text-center transition-all focus:outline-none flex flex-col items-center justify-center gap-2 ${
+                          isSelected
+                            ? "bg-nature-gold text-nature-forest border-nature-gold shadow-lg shadow-nature-gold/10"
+                            : "bg-white/5 text-nature-sand border-white/10 hover:bg-white/10"
+                        }`}
+                      >
+                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                          isSelected ? "bg-nature-forest text-nature-gold" : "bg-white/5 text-nature-gold"
+                        }`}>
+                          <IconComp className="w-5 h-5" />
+                        </div>
+                        <span className="font-outfit font-extrabold text-xs uppercase tracking-wider block">
+                          {item.name}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Selected dish details container */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeThaliItem}
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -15 }}
+                    transition={{ duration: 0.3 }}
+                    className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
+                      <h4 className="font-sora font-extrabold text-lg text-white">
+                        {thaliItems[activeThaliItem].name}
+                      </h4>
+                      <span className="text-[10px] font-bold text-nature-gold uppercase bg-white/5 border border-white/10 px-3 py-1 rounded-full">
+                        Cooked in Clay/Brass
+                      </span>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-nature-sand/85 font-light leading-relaxed">
+                      {thaliItems[activeThaliItem].desc}
+                    </p>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs">
+                      <div>
+                        <span className="text-[10px] text-nature-gold uppercase font-bold block mb-1">
+                          Preparation Method
+                        </span>
+                        <span className="text-nature-sand/75">{thaliItems[activeThaliItem].method}</span>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-nature-gold uppercase font-bold block mb-1">
+                          Sourcing
+                        </span>
+                        <span className="text-nature-sand/75">{thaliItems[activeThaliItem].sourcing}</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Booking Trigger CTA */}
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-[#142d17]/30 border border-[#142d17]/50 rounded-[24px]">
+                <div className="text-left text-xs">
+                  <span className="text-white font-bold block">Ready for the Feast?</span>
+                  <span className="text-nature-sand/65">Book our Day Picnic package to enjoy unlimited Chulha meals.</span>
+                </div>
+                <a
+                  href="#contact"
+                  className="w-full sm:w-auto bg-nature-gold hover:bg-nature-sunlight text-nature-forest font-outfit font-bold px-6 py-3 rounded-xl transition-all duration-300 text-xs text-center tracking-wider uppercase flex items-center justify-center gap-2"
+                >
+                  <span>Reserve Table</span>
+                  <ArrowRight className="w-4 h-4 text-nature-forest" />
+                </a>
+              </div>
+            </motion.div>
+
           </div>
         </div>
       </section>
 
-      {/* ----------------- 7. TESTIMONIALS ----------------- */}
+      {/* ----------------- 7. TESTIMONIALS (UPGRADED MULTI-CARD MARQUEE) ----------------- */}
       <section
         id="testimonials"
-        className="py-24 bg-nature-sand relative overflow-hidden"
+        className="py-28 bg-[#faf8f5] relative overflow-hidden"
       >
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="font-outfit text-sm font-bold text-nature-gold uppercase tracking-widest block mb-3">
-              Happy Families
+        {/* Subtle Decorative Elements */}
+        <div className="absolute top-1/2 left-0 w-80 h-80 bg-nature-gold/5 rounded-full blur-[100px] pointer-events-none -translate-x-1/2" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-nature-emerald/5 rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="max-w-[1400px] mx-auto px-6 relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <span className="font-outfit text-xs font-bold text-nature-gold uppercase tracking-[0.25em] flex items-center justify-center gap-2 mb-3">
+              <Sparkles className="w-4 h-4 animate-pulse text-nature-gold" /> Happy Families
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-nature-forest mb-4">
-              What Our Guests Say
+            <h2 className="text-4xl md:text-5xl font-extrabold text-nature-forest leading-tight font-sora">
+              Stories of Pure Rejuvenation
             </h2>
-            <p className="text-nature-forest/75 font-light text-base md:text-lg">
-              Read stories of pure relaxation and joy from real tourists who
-              spent weekends at our agrotourism resort.
+            <p className="text-nature-forest/75 font-light text-sm md:text-base max-w-xl mx-auto mt-3">
+              Read authentic feedback from families, couples, and corporate groups who spent their weekends at our agrotourism haven. Hover over cards to pause scrolling.
             </p>
           </div>
 
-          {/* Testimonial slider */}
-          <div className="relative max-w-4xl mx-auto">
-            <div className="overflow-hidden">
-              <motion.div
-                key={currentTestimonial}
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -40 }}
-                transition={{ duration: 0.6 }}
-                className="glass-card p-8 md:p-14 rounded-[36px] flex flex-col items-center text-center relative border border-white"
-              >
-                {/* Decorative Quotes Icon */}
-                <div className="text-nature-gold/25 font-serif text-8xl absolute top-6 left-12 leading-none">
-                  “
-                </div>
-
-                {/* Rating stars */}
-                <div className="flex items-center gap-1 mb-6 z-10">
-                  {Array.from({
-                    length: testimonials[currentTestimonial].rating,
-                  }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-5 h-5 fill-nature-gold text-nature-gold"
-                    />
-                  ))}
-                </div>
-
-                {/* Quote Text */}
-                <p className="text-base md:text-xl font-light text-nature-forest/90 leading-relaxed mb-8 italic relative z-10 max-w-2xl font-poppins">
-                  "{testimonials[currentTestimonial].quote}"
-                </p>
-
-                {/* Author Info */}
-                <div className="flex items-center gap-4 text-left z-10">
-                  <img
-                    src={testimonials[currentTestimonial].avatar}
-                    alt={testimonials[currentTestimonial].author}
-                    className="w-14 h-14 rounded-full object-cover border-2 border-nature-gold"
-                  />
+          {/* Infinite Marquee Row */}
+          <div className="marquee-container py-4">
+            {/* First Track */}
+            <div className="marquee-content">
+              {testimonials.map((t, idx) => (
+                <div
+                  key={`t1-${idx}`}
+                  className="w-[380px] sm:w-[420px] shrink-0 bg-white/80 backdrop-blur-xl p-8 rounded-[36px] border border-white/90 shadow-[0_20px_40px_rgba(20,45,23,0.03)] relative flex flex-col justify-between hover:shadow-[0_32px_64px_rgba(20,45,23,0.06)] hover:-translate-y-1.5 transition-all duration-300"
+                >
                   <div>
-                    <h4 className="font-outfit font-bold text-base text-nature-forest">
-                      {testimonials[currentTestimonial].author}
-                    </h4>
-                    <p className="text-xs text-nature-clay font-medium">
-                      {testimonials[currentTestimonial].role}
+                    {/* Top Row: Tag & verified badge */}
+                    <div className="flex items-center justify-between gap-4 mb-6">
+                      <span className="font-outfit text-[9px] font-bold text-nature-clay uppercase tracking-widest bg-nature-beige/40 px-3.5 py-1 rounded-full">
+                        {t.tag}
+                      </span>
+                      <div className="flex items-center gap-1.5 px-2.5 py-1 bg-nature-forest/5 border border-nature-forest/10 rounded-full shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#12a149]" />
+                        <span className="text-[8px] font-bold font-outfit uppercase tracking-wider text-nature-forest">
+                          Verified Visit
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Rating stars */}
+                    <div className="flex items-center gap-1 mb-6">
+                      {Array.from({ length: t.rating }).map((_, i) => (
+                        <Star
+                          key={i}
+                          className="w-3.5 h-3.5 fill-nature-gold text-nature-gold"
+                        />
+                      ))}
+                    </div>
+
+                    {/* Quote Text */}
+                    <p className="text-sm md:text-base font-light text-nature-forest/90 leading-relaxed italic mb-8 font-poppins text-justify">
+                      "{t.quote}"
                     </p>
                   </div>
+
+                  {/* Author Info with Double Ring Avatar */}
+                  <div className="flex items-center gap-3.5 border-t border-nature-beige/30 pt-6 mt-auto">
+                    <div className="relative p-0.5 rounded-full border border-nature-gold/30">
+                      <img
+                        src={t.avatar}
+                        alt={t.author}
+                        className="w-11 h-11 rounded-full object-cover border-2 border-nature-gold"
+                      />
+                    </div>
+                    <div>
+                      <h4 className="font-outfit font-extrabold text-sm text-nature-forest">
+                        {t.author}
+                      </h4>
+                      <p className="text-[10px] text-nature-clay font-medium">
+                        {t.role}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-              </motion.div>
+              ))}
             </div>
 
-            {/* Slider Controls */}
-            <div className="flex items-center justify-center gap-4 mt-8">
-              <button
-                onClick={prevTestimonial}
-                className="p-3 rounded-full bg-white hover:bg-nature-forest text-nature-forest hover:text-white transition-all shadow-md"
-                aria-label="Previous testimonial"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
+            {/* Duplicated Track for Seamless Loop */}
+            <div className="marquee-content" aria-hidden="true">
+              {testimonials.map((t, idx) => (
+                <div
+                  key={`t2-${idx}`}
+                  className="w-[380px] sm:w-[420px] shrink-0 bg-white/80 backdrop-blur-xl p-8 rounded-[36px] border border-white/90 shadow-[0_20px_40px_rgba(20,45,23,0.03)] relative flex flex-col justify-between hover:shadow-[0_32px_64px_rgba(20,45,23,0.06)] hover:-translate-y-1.5 transition-all duration-300"
+                >
+                  <div>
+                    {/* Top Row: Tag & verified badge */}
+                    <div className="flex items-center justify-between gap-4 mb-6">
+                      <span className="font-outfit text-[9px] font-bold text-nature-clay uppercase tracking-widest bg-nature-beige/40 px-3.5 py-1 rounded-full">
+                        {t.tag}
+                      </span>
+                      <div className="flex items-center gap-1.5 px-2.5 py-1 bg-nature-forest/5 border border-nature-forest/10 rounded-full shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#12a149]" />
+                        <span className="text-[8px] font-bold font-outfit uppercase tracking-wider text-nature-forest">
+                          Verified Visit
+                        </span>
+                      </div>
+                    </div>
 
-              {/* Pagination Dots */}
-              <div className="flex items-center gap-2">
-                {testimonials.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrentTestimonial(i)}
-                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                      currentTestimonial === i
-                        ? "bg-nature-gold w-6"
-                        : "bg-nature-beige/80"
-                    }`}
-                    aria-label={`Go to slide ${i + 1}`}
-                  />
-                ))}
-              </div>
+                    {/* Rating stars */}
+                    <div className="flex items-center gap-1 mb-6">
+                      {Array.from({ length: t.rating }).map((_, i) => (
+                        <Star
+                          key={i}
+                          className="w-3.5 h-3.5 fill-nature-gold text-nature-gold"
+                        />
+                      ))}
+                    </div>
 
-              <button
-                onClick={nextTestimonial}
-                className="p-3 rounded-full bg-white hover:bg-nature-forest text-nature-forest hover:text-white transition-all shadow-md"
-                aria-label="Next testimonial"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
+                    {/* Quote Text */}
+                    <p className="text-sm md:text-base font-light text-nature-forest/90 leading-relaxed italic mb-8 font-poppins text-justify">
+                      "{t.quote}"
+                    </p>
+                  </div>
+
+                  {/* Author Info with Double Ring Avatar */}
+                  <div className="flex items-center gap-3.5 border-t border-nature-beige/30 pt-6 mt-auto">
+                    <div className="relative p-0.5 rounded-full border border-nature-gold/30">
+                      <img
+                        src={t.avatar}
+                        alt={t.author}
+                        className="w-11 h-11 rounded-full object-cover border-2 border-nature-gold"
+                      />
+                    </div>
+                    <div>
+                      <h4 className="font-outfit font-extrabold text-sm text-nature-forest">
+                        {t.author}
+                      </h4>
+                      <p className="text-[10px] text-nature-clay font-medium">
+                        {t.role}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
