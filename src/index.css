@@ -22,64 +22,64 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f5f0; /* nature-sand */
+  background: #f4f8f5; /* nature-sand */
 }
 ::-webkit-scrollbar-thumb {
-  background: #cfa151; /* nature-gold */
+  background: #10b981; /* nature-lightgreen (leaf green) */
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8c6239; /* nature-clay */
+  background: #059669; /* nature-sage (emerald green) */
 }
 
 /* Custom Utility Classes */
 .glass-navbar {
-  background: rgba(247, 245, 240, 0.7);
+  background: rgba(244, 248, 245, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(20, 45, 23, 0.05);
+  border-bottom: 1px solid rgba(6, 78, 59, 0.1);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  box-shadow: 0 10px 30px -10px rgba(20, 45, 23, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 30px -10px rgba(6, 78, 59, 0.08);
 }
 
 .glass-card-dark {
-  background: rgba(20, 45, 23, 0.45);
+  background: rgba(6, 78, 59, 0.6);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
 }
 
 .glass-input {
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(4px);
-  border: 1px solid rgba(20, 45, 23, 0.15);
+  border: 1px solid rgba(6, 78, 59, 0.18);
   transition: all 0.3s ease;
 }
 
 .glass-input:focus {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: #cfa151;
+  background: rgba(255, 255, 255, 0.98);
+  border-color: #10b981; 
   outline: none;
-  box-shadow: 0 0 0 3px rgba(207, 161, 81, 0.2);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
 }
 
 .bg-sun-glow {
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, rgba(253, 250, 238, 0) 70%);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(244, 248, 245, 0) 70%);
 }
 
 .bg-forest-glow {
-  background: radial-gradient(circle, rgba(20, 45, 23, 0.08) 0%, rgba(253, 250, 238, 0) 70%);
+  background: radial-gradient(circle, rgba(6, 78, 59, 0.12) 0%, rgba(244, 248, 245, 0) 70%);
 }
 
 .bg-hero-radial {
-  background: radial-gradient(circle at center, rgba(247, 245, 240, 0) 20%, rgba(10, 13, 10, 0.8) 100%);
+  background: radial-gradient(circle at center, rgba(244, 248, 245, 0) 20%, rgba(2, 44, 34, 0.88) 100%);
 }
 
 /* Leaf particles styling */
